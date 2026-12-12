@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BoxWiki — Judge the Fight</title>
+  <style>
+    :root {
+      --bg: #111317;
+      --card: #1a1d24;
+      --border: #2c313c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --red-corner: #ef4444;
+      --blue-corner: #3b82f6;
+      --gold: #eab308;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .boxwiki-judge {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 0.95rem;
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 140px;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    input, select, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #12141a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input.red-input { border-left: 4px solid var(--red-corner); }
+    input.blue-input { border-left: 4px solid var(--blue-corner); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    th.red-col { color: var(--red-corner); }
+    th.blue-col { color: var(--blue-corner); }
+
+    .score-select {
+      width: 72px;
+      text-align: center;
+      font-weight: 700;
+      padding: 6px;
+    }
+
+    .notes-input {
+      font-size: 0.85rem;
+      padding: 6px 10px;
+    }
+
+    tfoot td {
+      font-weight: 800;
+      font-size: 1.15rem;
+      background: #14171d;
+      border-top: 2px solid var(--border);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: #232730; }
+
+    .verdict-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #12141a;
+      border: 1px solid var(--gold);
+      text-align: center;
+    }
+
+    .verdict-box h2 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="boxwiki-judge">
+    <h1>🥊 BoxWiki — Judge the Fight</h1>
+    <p class="subtitle">Official 10-Point Must Scorecard</p>
+
+    <div class="setup-grid">
+      <div>
+        <label for="redName">Red Corner</label>
+        <input id="redName" class="red-input" type="text" value="Fighter A" />
+      </div>
+      <div>
+        <label for="blueName">Blue Corner</label>
+        <input id="blueName" class="blue-input" type="text" value="Fighter B" />
+      </div>
+      <div>
+        <label for="roundCount">Scheduled Rounds</label>
+        <select id="roundCount">
+          <option value="4">4 Rounds</option>
+          <option value="6">6 Rounds</option>
+          <option value="8">8 Rounds</option>
+          <option value="10">10 Rounds</option>
+          <option value="12" selected>12 Rounds</option>
+          <option value="15">15 Rounds (Classic)</option>
+        </select>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 70px;">Round</th>
+          <th id="redHeader" class="red-col" style="width: 100px;">Fighter A</th>
+          <th id="blueHeader" class="blue-col" style="width: 100px;">Fighter B</th>
+          <th>Round Notes (KD, Deduction, etc.)</th>
+        </tr>
+      </thead>
+      <tbody id="scorecardBody"></tbody>
+      <tfoot>
+        <tr>
+          <td>TOTAL</td>
+          <td id="redTotal">0</td>
+          <td id="blueTotal">0</td>
+          <td id="liveDiff" style="font-size: 0.9rem; color: var(--muted); font-weight: 500;">Even</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="actions">
+      <button class="btn-primary" id="verdictBtn">Announce Official Decision</button>
+      <button class="btn-secondary" id="resetBtn">Reset Scorecard</button>
+    </div>
+
+    <div class="verdict-box" id="verdictBox">
+      <h2 id="verdictTitle"></h2>
+      <p id="verdictText" style="margin: 0;"></p>
+    </div>
+  </div>
+
+  <script>
+    const redNameInput = document.getElementById("redName");
+    const blueNameInput = document.getElementById("blueName");
+    const roundCountSelect = document.getElementById("roundCount");
+    const scorecardBody = document.getElementById("scorecardBody");
+    const redHeader = document.getElementById("redHeader");
+    const blueHeader = document.getElementById("blueHeader");
+    const redTotalEl = document.getElementById("redTotal");
+    const blueTotalEl = document.getElementById("blueTotal");
+    const liveDiffEl = document.getElementById("liveDiff");
+    const verdictBox = document.getElementById("verdictBox");
+
+    const scoreOptions =;
+
+    function createScoreSelect(defaultVal) {
+      const select = document.createElement("select");
+      select.className = "score-select";
+      scoreOptions.forEach(num => {
+        const opt = document.createElement("option");
+        opt.value = num;
+        opt.textContent = num;
+        if (num === defaultVal) opt.selected = true;
+        select.appendChild(opt);
+      });
+      select.addEventListener("change", updateTotals);
+      return select;
+    }
+
+    function buildScorecard() {
+      const rounds = parseInt(roundCountSelect.value, 10);
+      scorecardBody.innerHTML = "";
+      verdictBox.style.display = "none";
+
+      for (let r = 1; r <= rounds; r++) {
+        const tr = document.createElement("tr");
+
+        const tdRound = document.createElement("td");
+        tdRound.textContent = `R${r}`;
+
+        const tdRed = document.createElement("td");
+        tdRed.appendChild(createScoreSelect(10));
+
+        const tdBlue = document.createElement("td");
+        tdBlue.appendChild(createScoreSelect(9));
+
+        const tdNotes = document.createElement("td");
+        const noteInput = document.createElement("input");
+        noteInput.type = "text";
+        noteInput.className = "notes-input";
+        noteInput.placeholder = "e.g. Red KD in 2:10";
+        tdNotes.appendChild(noteInput);
+
+        tr.append(tdRound, tdRed, tdBlue, tdNotes);
+        scorecardBody.appendChild(tr);
+      }
+      updateTotals();
+    }
+
+    function updateHeaders() {
+      redHeader.textContent = redNameInput.value.trim() || "Red Corner";
+      blueHeader.textContent = blueNameInput.value.trim() || "Blue Corner";
+      updateTotals();
+    }
+
+    function updateTotals() {
+      let redTotal = 0;
+      let blueTotal = 0;
+
+      const rows = scorecardBody.querySelectorAll("tr");
+      rows.forEach(row => {
+        const selects = row.querySelectorAll("select");
+        redTotal += parseInt(selects[0].value, 10);
+        blueTotal += parseInt(selects[1].value, 10);
+      });
+
+      redTotalEl.textContent = redTotal;
+      blueTotalEl.textContent = blueTotal;
+
+      const redName = redNameInput.value.trim() || "Red Corner";
+      const blueName = blueNameInput.value.trim() || "Blue Corner";
+
+      if (redTotal > blueTotal) {
+        liveDiffEl.textContent = `${redName} leads by ${redTotal - blueTotal}`;
+      } else if (blueTotal > redTotal) {
+        liveDiffEl.textContent = `${blueName} leads by ${blueTotal - redTotal}`;
+      } else {
+        liveDiffEl.textContent = "Scorecard is Even";
+      }
+    }
+
+    document.getElementById("verdictBtn").addEventListener("click", () => {
+      const redTotal = parseInt(redTotalEl.textContent, 10);
+      const blueTotal = parseInt(blueTotalEl.textContent, 10);
+      const redName = redNameInput.value.trim() || "Red Corner";
+      const blueName = blueNameInput.value.trim() || "Blue Corner";
+
+      const title = document.getElementById("verdictTitle");
+      const text = document.getElementById("verdictText");
+
+      if (redTotal > blueTotal) {
+        title.textContent = `🏆 Winner: ${redName}`;
+        text.textContent = `Your official scorecard reads ${redTotal}–${blueTotal} in favor of ${redName}.`;
+      } else if (blueTotal > redTotal) {
+        title.textContent = `🏆 Winner: ${blueName}`;
+        text.textContent = `Your official scorecard reads ${blueTotal}–${redTotal} in favor of ${blueName}.`;
+      } else {
+        title.textContent = "🤝 Official Draw";
+        text.textContent = `Your official scorecard is tied at ${redTotal}–${blueTotal}.`;
+      }
+
+      verdictBox.style.display = "block";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", buildScorecard);
+    roundCountSelect.addEventListener("change", buildScorecard);
+    redNameInput.addEventListener("input", updateHeaders);
+    blueNameInput.addEventListener("input", updateHeaders);
+
+    buildScorecard();
+  </script>
+</body>
+</html>
