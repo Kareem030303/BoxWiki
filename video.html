@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyson Fury vs. Anthony Joshua - BoxWiki</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f6f6f6;
+      color: #202122;
+      margin: 0;
+      padding: 15px;
+    }
+    .wiki-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #a2a9b1;
+      padding: 20px;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+    }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .video-box {
+      border: 1px solid #a2a9b1;
+      background: #f8f9fa;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-controls {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+    button {
+      background: #3366cc;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #2a4b8d; }
+    .infobox {
+      border: 1px solid #a2a9b1;
+      background: #f8f9fa;
+      padding: 10px;
+      font-size: 13px;
+    }
+    .infobox-header {
+      background: #cedff2;
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border-bottom: 1px solid #eaecf0;
+      padding: 5px;
+      text-align: left;
+    }
+    .record-table th {
+      background: #eaecf0;
+      border: 1px solid #a2a9b1;
+    }
+    .record-table td {
+      border: 1px solid #a2a9b1;
+    }
+    .win-badge {
+      background: #d4edda;
+      color: #155724;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .local-note {
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      padding: 8px;
+      font-size: 12px;
+      margin-top: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wiki-container">
+    <h1>Tyson Fury vs. Anthony Joshua</h1>
+    <p style="font-size:13px; color:#54595d; margin-top:-8px;">From BoxWiki, the free boxing encyclopedia</p>
+
+    <div class="layout">
+      <!-- LEFT COLUMN: VIDEO & ARTICLE -->
+      <div>
+        <div class="video-box">
+          <div style="font-weight:bold; margin-bottom:8px;" id="videoLabel">
+            Watch: Tyson Fury vs. Anthony Joshua — Official Fight Highlights (Dec 11, 2026)
+          </div>
+          <div class="video-wrapper">
+            <iframe
+              id="fightPlayer"
+              src="https://youtube.com"
+              title="Tyson Fury vs Anthony Joshua Highlights"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div id="localFileAlert" class="local-note">
+            Note: You are opening this file directly from your device (<code>file://</code>). YouTube blocks embeds on local files unless hosted on a web server (like GitHub Pages, Netlify, or VS Code Live Server). Use the direct link on the right to test locally!
+          </div>
+          <div class="video-controls">
+            <div>
+              <button onclick="switchVideo('X2mouHYNpBE', 'House of Highlights')">Source 1 (HoH)</button>
+              <button onclick="switchVideo('T5gJPXweuYo', 'Netflix Official')">Source 2 (Netflix)</button>
+            </div>
+            <a id="ytDirectLink" href="https://youtube.com" target="_blank" rel="noopener" style="color:#3366cc; font-weight:bold;">
+              Open on YouTube ↗
+            </a>
+          </div>
+        </div>
+
+        <h2>Fight Summary</h2>
+        <p style="line-height:1.6; font-size:14px;">
+          <strong>Tyson Fury vs. Anthony Joshua</strong>, billed as <em>"The Battle of Britain"</em>, was a professional heavyweight boxing match contested on <strong>December 11, 2026</strong>, at Principality Stadium in Cardiff, Wales, for the vacant <strong>WBA (Super) Heavyweight Championship</strong>. Anthony Joshua defeated Tyson Fury via 12-round <strong>Majority Decision (MD)</strong> to become a three-time world heavyweight champion.
+        </p>
+
+        <h2>Official Judges' Scorecards</h2>
+        <table class="record-table" style="font-size:13px;">
+          <thead>
+            <tr>
+              <th>Judge</th>
+              <th>Anthony Joshua</th>
+              <th>Tyson Fury</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Judge 1</td>
+              <td><strong>116</strong></td>
+              <td>112</td>
+              <td>Joshua</td>
+            </tr>
+            <tr>
+              <td>Judge 2</td>
+              <td><strong>116</strong></td>
+              <td>112</td>
+              <td>Joshua</td>
+            </tr>
+            <tr>
+              <td>Judge 3 (Michael Alexander)</td>
+              <td>114</td>
+              <td>114</td>
+              <td>Draw</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RIGHT COLUMN: WIKI INFOBOX -->
+      <div class="infobox">
+        <div class="infobox-header">Fury vs. Joshua</div>
+        <table>
+          <tr><th>Date</th><td>December 11, 2026</td></tr>
+          <tr><th>Venue</th><td>Principality Stadium, Cardiff, Wales</td></tr>
+          <tr><th>Title(s)</th><td>Vacant WBA (Super) Heavyweight</td></tr>
+          <tr><th>Result</th><td><span class="win-badge">Joshua def. Fury</span></td></tr>
+          <tr><th>Method</th><td>Majority Decision (MD)</td></tr>
+          <tr><th>Round</th><td>12 of 12</td></tr>
+          <tr><th>Broadcaster</th><td>Netflix</td></tr>
+          <tr><th>Joshua Record</th><td>31–4 (25 KOs)</td></tr>
+          <tr><th>Fury Record</th><td>36–3–1 (24 KOs)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      document.getElementById("localFileAlert").style.display = "block";
+    }
+
+    function switchVideo(videoId, sourceName) {
+      document.getElementById("fightPlayer").src = "https://youtube.com" + videoId;
+      document.getElementById("ytDirectLink").href = "https://youtube.com" + videoId;
+      document.getElementById("videoLabel").innerText = "Watch: Tyson Fury vs. Anthony Joshua — Highlights (" + sourceName + ")";
+    }
+  </script>
+</body>
+</html>
