@@ -3147,3 +3147,237 @@ document.addEventListener('DOMContentLoaded', function() {
     allowfullscreen>
   </iframe>
 </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devin Haney vs. Ryan Garcia - BoxWiki</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f6f6f6;
+      color: #202122;
+      margin: 0;
+      padding: 15px;
+    }
+    .wiki-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #a2a9b1;
+      padding: 20px;
+    }
+    h1 {
+      font-family: Georgia, serif;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+    }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .video-box {
+      border: 1px solid #a2a9b1;
+      background: #f8f9fa;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-controls {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+    button {
+      background: #3366cc;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #2a4b8d; }
+    .infobox {
+      border: 1px solid #a2a9b1;
+      background: #f8f9fa;
+      padding: 10px;
+      font-size: 13px;
+    }
+    .infobox-header {
+      background: #cedff2;
+      text-align: center;
+      font-weight: bold;
+      font-size: 15px;
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border-bottom: 1px solid #eaecf0;
+      padding: 5px;
+      text-align: left;
+    }
+    .record-table th {
+      background: #eaecf0;
+      border: 1px solid #a2a9b1;
+    }
+    .record-table td {
+      border: 1px solid #a2a9b1;
+    }
+    .nc-badge {
+      background: #e2e3e5;
+      color: #383d41;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .local-note {
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      padding: 8px;
+      font-size: 12px;
+      margin-top: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wiki-container">
+    <h1>Devin Haney vs. Ryan Garcia</h1>
+    <p style="font-size:13px; color:#54595d; margin-top:-8px;">From BoxWiki, the free boxing encyclopedia</p>
+
+    <div class="layout">
+      <!-- LEFT COLUMN: VIDEO & ARTICLE -->
+      <div>
+        <div class="video-box">
+          <div style="font-weight:bold; margin-bottom:8px;" id="videoLabel">
+            Watch: Ryan Garcia vs. Devin Haney — Full Fight (Matchroom Boxing)
+          </div>
+          <div class="video-wrapper">
+            <iframe
+              id="fightPlayer"
+              src="https://youtube.com"
+              title="Ryan Garcia vs Devin Haney"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div id="localFileAlert" class="local-note">
+            Note: You are opening this file directly from your device (<code>file://</code>). YouTube blocks embeds on local files unless hosted on a web server (like GitHub Pages, Netlify, or VS Code Live Server). Use the direct link on the right to watch locally.
+          </div>
+          <div class="video-controls">
+            <div>
+              <button id="btnFullFight">Full Fight (Matchroom)</button>
+              <button id="btnHighlights">Highlights (DAZN)</button>
+            </div>
+            <a id="ytDirectLink" href="https://www.youtube.com/watch?v=bbqI7fRLlZs" target="_blank" rel="noopener" style="color:#3366cc; font-weight:bold;">
+              Open on YouTube ↗
+            </a>
+          </div>
+        </div>
+
+        <h2>Fight Summary</h2>
+        <p style="line-height:1.6; font-size:14px;">
+          <strong>Devin Haney vs. Ryan Garcia</strong>, billed as <em>"This One Counts"</em>, was a professional super lightweight bout contested on <strong>April 20, 2024</strong>, at Barclays Center in Brooklyn, New York. Because Garcia weighed in 3.2 lbs over the 140-lb limit, Haney's WBC super lightweight title was not on the line for Garcia. Garcia knocked Haney down in rounds 7, 10, and 11 and originally won by Majority Decision, before the New York State Athletic Commission overturned the result to a <strong>No Contest (NC)</strong> in June 2024.
+        </p>
+
+        <h2>Official Judges' Scorecards (On the Night)</h2>
+        <table class="record-table" style="font-size:13px;">
+          <thead>
+            <tr>
+              <th>Judge</th>
+              <th>Ryan Garcia</th>
+              <th>Devin Haney</th>
+              <th>Scorecard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Robin Taylor</td>
+              <td><strong>115</strong></td>
+              <td>109</td>
+              <td>Garcia</td>
+            </tr>
+            <tr>
+              <td>Eric Marlinski</td>
+              <td><strong>114</strong></td>
+              <td>110</td>
+              <td>Garcia</td>
+            </tr>
+            <tr>
+              <td>Max DeLuca</td>
+              <td>112</td>
+              <td>112</td>
+              <td>Draw</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RIGHT COLUMN: WIKI INFOBOX -->
+      <div class="infobox">
+        <div class="infobox-header">Haney vs. Garcia</div>
+        <table>
+          <tr><th>Date</th><td>April 20, 2024</td></tr>
+          <tr><th>Venue</th><td>Barclays Center, Brooklyn, NY</td></tr>
+          <tr><th>Division</th><td>Super Lightweight (140 lbs)</td></tr>
+          <tr><th>Result</th><td><span class="nc-badge">No Contest (NC)</span><br><small>(Originally Garcia MD 12)</small></td></tr>
+          <tr><th>Knockdowns</th><td>Haney down in Rds 7, 10, 11</td></tr>
+          <tr><th>Referee</th><td>Harvey Dock</td></tr>
+          <tr><th>Haney Record</th><td>31–0 (15 KOs) entering</td></tr>
+          <tr><th>Garcia Record</th><td>24–1 (20 KOs) entering</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol === "file:") {
+      document.getElementById("localFileAlert").style.display = "block";
+    }
+
+    function switchVideo(videoId, labelText) {
+      document.getElementById("fightPlayer").src = "https://youtube.com" + videoId;
+      document.getElementById("ytDirectLink").href = "https://www.youtube.com/watch?v=" + videoId;
+      document.getElementById("videoLabel").innerText = "Watch: Ryan Garcia vs. Devin Haney — " + labelText;
+    }
+
+    document.getElementById("btnFullFight").addEventListener("click", function() {
+      switchVideo("bbqI7fRLlZs", "Full Fight (Matchroom Boxing)");
+    });
+
+    document.getElementById("btnHighlights").addEventListener("click", function() {
+      switchVideo("ARisoN2g8JQ", "Highlights (DAZN Boxing)");
+    });
+  </script>
+</body>
+</html>
